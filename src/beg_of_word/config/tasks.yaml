@@ -1,0 +1,81 @@
+research_task:
+  description: >
+    วิเคราะห์ตาราง TF-IDF ที่ได้รับจากบทกวี 8 บรรทัดดังนี้:
+
+    ### 1. ตารางสรุปคำสำคัญในแต่ละบรรทัด:
+    {top_keywords_table}
+
+    ### 2. ตาราง TF-IDF Feature Matrix (ความถี่และน้ำหนักคำ):
+    {tfidf_matrix_table}
+
+    ให้อธิบายค่าน้ำหนัก TF-IDF ที่เกิดขึ้น ระบุคำที่เป็นเอกลักษณ์เฉพาะบรรทัด (High TF-IDF)
+    และคำที่มีการแชร์ร่วมกันหลายบรรทัด (เช่น '388', 'อานุภาพ', 'ศรเทียน', 'นิรันดร์')
+
+  expected_output: >
+    - สรุปผลการวิเคราะห์ค่าน้ำหนัก TF-IDF ของแต่ละบรรทัดบทกวี
+    - การแจกแจงคำสำคัญที่มีอิทธิพลสูงและคำที่พบบ่อย
+
+  agent: researcher
+
+
+analysis_task:
+  description: >
+    นำผลการวิเคราะห์ TF-IDF จาก Research Agent มาวิเคราะห์ว่า **"ต้องทำอะไรต่อหลังจากได้ข้อมูลมาแล้ว (Next Steps)"**
+
+    โปรดเสนอแนวทางและขั้นตอนถัดไปอย่างละเอียดสำหรับการนำข้อมูล TF-IDF ไปใช้ประโยชน์ต่อ เช่น:
+    1. การคำนวณความคล้ายคลึงระหว่างบรรทัด (Cosine Similarity & Text Matching)
+    2. การจัดกลุ่มบทกวีตามธีมเนื้อหา (Document Clustering เช่น K-Means)
+    3. การค้นหาข้อความเชิงความหมาย (Semantic Search Engine)
+    4. การจำแนกประเภทข้อความ (Text Classification)
+    5. การเปรียบเทียบข้อจำกัดของ TF-IDF กับ Dense Embeddings (เช่น Word2Vec, BERT, Thai Transformers)
+
+  expected_output: >
+    - สรุปแนวทางปฏิบัติและสิ่งที่ต้องทำต่อหลังจากได้ข้อมูล TF-IDF (Actionable Next Steps)
+    - ข้อแนะนำเทคนิค Downstream NLP ที่เหมาะสม
+
+  agent: analyst
+
+
+report_task:
+  description: >
+    นำตารางข้อมูล TF-IDF Matrix และผลการวิเคราะห์ขั้นตอนถัดไปจาก Agent ทั้งหมด
+    มาเขียนเป็นรายงานสรุปในรูปแบบ Markdown ลงไฟล์ report.md
+
+    สำคัญมาก:
+    1. ในหัวข้อ 1.1 และ 1.2 คุณต้องนำตาราง Markdown ต่อไปนี้มาใส่ลงในรายงานตรงๆ อย่างสมบูรณ์ ห้ามย่อหรือตัดทอนตารางเด็ดขาด:
+
+    ตารางสรุปคำสำคัญ:
+    {top_keywords_table}
+
+    ตาราง TF-IDF Matrix:
+    {tfidf_matrix_table}
+
+    2. ในหัวข้อ 2, 3 และ 4 ให้เขียนอธิบายและสรุปผลเป็นภาษาไทยที่ละเอียด ชัดเจน และเป็นมืออาชีพ
+
+  expected_output: >
+    รายงานภาษาไทยในรูปแบบ Markdown โดยตรง (ไม่ต้องใส่ ``` ครอบ) ประกอบด้วยหัวข้อ:
+
+    # รายงานผลการสร้าง TF-IDF Matrix และแนวทางดำเนินการต่อ (Actionable Next Steps)
+
+    ## 1. ตารางข้อมูล TF-IDF (TF-IDF Feature Tables)
+    ### 1.1 ตารางสรุปคำสำคัญและค่าน้ำหนัก TF-IDF
+    [แสดงตาราง {top_keywords_table} ที่สมบูรณ์]
+
+    ### 1.2 ตาราง TF-IDF Feature Matrix เต็มรูปแบบ
+    [แสดงตาราง {tfidf_matrix_table} ที่สมบูรณ์]
+
+    ## 2. ผลการวิเคราะห์ข้อมูล TF-IDF
+    ### 2.1 การกระจายตัวของค่าน้ำหนัก TF-IDF
+    ### 2.2 คำสำคัญหลักและข้อสังเกตจากบทกวี (High TF-IDF vs Repeated Terms)
+
+    ## 3. สิ่งที่ต้องทำต่อหลังจากได้ข้อมูล (Actionable Next Steps)
+    ### 3.1 การคำนวณความคล้ายคลึงและการค้นหาข้อความ (Cosine Similarity & Text Matching)
+    ### 3.2 การจัดกลุ่มเอกสาร (Text Clustering)
+    ### 3.3 การจำแนกประเภทและการสกัดแนวคิดหลัก (Classification & Topic Modeling)
+    ### 3.4 การพัฒนาต่อยอดสู่ Dense Vector Embedding (Word2Vec / BERT / Transformers)
+
+    ## 4. ข้อสรุปภาพรวม (Summary)
+
+  agent: report_writer
+
+

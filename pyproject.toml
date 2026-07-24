@@ -1,0 +1,26 @@
+[project]
+name = "beg_of_word"
+version = "0.1.0"
+description = "beg-of-word using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]>=1.15.2,<2.0.0",
+    "pandas>=2.3.3",
+    "scikit-learn>=1.7.2",
+]
+
+[project.scripts]
+beg_of_word = "beg_of_word.main:run"
+run_crew = "beg_of_word.main:run"
+train = "beg_of_word.main:train"
+replay = "beg_of_word.main:replay"
+test = "beg_of_word.main:test"
+run_with_trigger = "beg_of_word.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
